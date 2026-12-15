@@ -340,7 +340,9 @@ footer p{margin:8px 0 0;max-width:46em;color:#c0c0c0}
 <script>
 {
 // Swap this for your own video: a YouTube link, or a file next to index.html such as "videos/welcome.mp4".
-const VIDEO_SRC = "images/rickrolled.mp4";
+const VIDEO_SRC = "https://www.youtube.com/watch?v=GS7vXqIyzTI";
+// YouTube refuses to play inside a page opened straight from your computer (error 153), so local files use this copy instead.
+const LOCAL_VIDEO = "images/rickrolled.mp4";
 const ytId = (VIDEO_SRC.match(/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/) || [])[1];
 const cars = [
   {id:"rudy", name:"Rudy", car:"2006 Volkswagen Jetta Diesel", kind:"sedan", f:"sedan", color:"#2f5d8a", num:95, price:"$495",
@@ -442,21 +444,27 @@ document.querySelectorAll(".filters button").forEach(b => b.addEventListener("cl
 document.getElementById("herocar").innerHTML = car({kind:"truck", color:"#d9822b", num:22});
 
 // Video can only be embedded where the page is really hosted; previews and local files get a link instead.
-const preview = !!window.claude || location.protocol === "file:" || /claude|anthropic|usercontent/i.test(location.hostname);
+// Only Claude's own preview blocks embedded YouTube. Everywhere else (your hosting, GitHub Pages, a local file) the video is embedded.
+const preview = /(^|\.)(claude\.ai|claudeusercontent\.com|anthropic\.com)$/i.test(location.hostname) || (!!window.claude && location.protocol !== "file:" && !/github\.io$/i.test(location.hostname));
+// Browsers allow sound only after a click. Opening a listing by clicking counts; a direct link starts muted so it still autoplays.
+let clicked = false;
+document.addEventListener("click", e => { if (e.target.closest(".card, a[href^='#'], button")) clicked = true; }, true);
 
 function showMatch(c){
   const p = document.getElementById("player"), n = document.getElementById("mnote");
   n.textContent = "";
-  if (!ytId) {
-    p.innerHTML = `<video src="${fmt(VIDEO_SRC)}" autoplay playsinline controls></video>`;
+  const local = location.protocol === "file:";
+  const src = (!ytId || local) ? (ytId ? LOCAL_VIDEO : VIDEO_SRC) : null;
+  if (src) {
+    p.innerHTML = `<video src="${fmt(src)}" autoplay playsinline controls></video>`;
     const v = p.querySelector("video");
-    v.addEventListener("error", () => { n.textContent = `Video not found at ${VIDEO_SRC}. Put the file there on your hosting.`; });
+    v.addEventListener("error", () => { n.textContent = `Video not found at ${src}.`; });
     v.play().catch(() => { v.muted = true; v.play().catch(() => {}); n.textContent = "Tap the video to turn the sound on."; });
   } else if (preview) {
     p.innerHTML = `<a class="poster" href="${fmt(VIDEO_SRC)}" target="_blank" rel="noopener"><div><span class="play"></span>Play the welcome video</div></a>`;
-    n.textContent = "Preview mode: YouTube videos open in a new tab from here. On real hosting, the video plays by itself right on this page.";
+    n.textContent = "Claude's preview can't embed YouTube videos. On your hosted site, the video plays by itself right here on the page.";
   } else {
-    p.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&playsinline=1&rel=0" title="Welcome video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+    p.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&playsinline=1&rel=0&mute=${clicked ? 0 : 1}&origin=${encodeURIComponent(location.origin)}" title="Welcome video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
   }
   document.body.classList.add("matching");
   window.scrollTo(0, 0);
@@ -481,7 +489,7 @@ function route(){
 window.addEventListener("hashchange", route);
 route();
 
-document.getElementById("findform").addEventListener("submit", e => { e.preventDefault(); location.hash = "match"; });
+document.getElementById("findform").addEventListener("submit", e => { e.preventDefault(); clicked = true; location.hash = "match"; });
 }
 </script>
 </body>
