@@ -146,6 +146,13 @@ body.matching main.home{display:none}
 .paddock ul{margin:6px 0 0;padding-left:20px}
 .days ul{margin:8px 0 0;padding-left:18px}
 .days li{margin:4px 0}
+.official{display:grid;gap:8px;justify-items:center;text-align:center}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.info>div{background:var(--beige);padding:18px}
+.info>div:nth-child(2),.info>div:nth-child(3){background:var(--yellow)}
+.info ul{margin:8px 0 0;padding-left:18px}
+.info li{margin:4px 0}
+.info p{margin:8px 0 0}
 .code35{border:1px solid var(--black);padding:18px}
 .code35 p{margin:6px 0 0}
 .player{background:var(--black);color:var(--white);display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:clamp(18px,3vw,28px)}
@@ -308,19 +315,64 @@ footer p{margin:8px 0 0;max-width:46em;color:#c0c0c0}
         <div><b>Jan 9, 2027</b><span>Entry deadline</span></div>
         <div><b>$40</b><span>All-access spectator pass, 3 days, kids free</span></div>
       </div>
+      <div class="official">
+        <a class="btn solid" href="https://24hoursoflemons.com/race/?id=463" target="_blank" rel="noopener">Latest info on the official race page</a>
+        <p class="note">Their site can't be shown inside another page, so this is a copy of the official details as of Dec 16, 2026. Times can change, so check the official page before you go.</p>
+      </div>
+      <div class="code35"><h3>Spectators</h3><p>Barber-only rule: to enter the paddock, anyone 19 and under must be with a 20+ adult at gate check-in, or bring a signed and notarized waiver from a parent or guardian. The blank waiver is on the official race page.</p></div>
+      <div class="code35"><h3>Special note: Code 35</h3><p>Barber may use a Code 35 procedure for some on-track rescues and tows. When the Code 35 flag is out, all cars slow to 35 mph. Think full-course yellow with a speed limit. It'll be covered in the drivers' meeting.</p></div>
+
       <h2>Race schedule</h2>
       <ul class="pre">
-        <li><b>Before you go:</b> all rookies must watch the Virtual Rookie Meeting.</li>
+        <li><b>Pre-race:</b> all rookies must watch the Virtual Rookie Meeting.</li>
         <li><b>Thursday, Jan 28, 5:30–10pm:</b> early paddock access for pre-registered testing teams only (Barber track rule).</li>
-        <li><b>Thursday, 10pm:</b> gate registration closes for test day teams. No armband, no entry.</li>
+        <li><b>Thursday, 10pm:</b> gate registration closes for pre-registered test day teams. No armband, no entry.</li>
       </ul>
-      <p class="note">Details from the official event page as of Dec 15, 2026. Check it for changes: <a href="https://24hoursoflemons.com/race/?id=463" target="_blank" rel="noopener">24hoursoflemons.com/race/?id=463</a></p>
       <div class="days">
-        <div><h3>Friday, Jan 29</h3><ul><li>9am–5pm: Optional test day hosted by Barber</li><li>9am: Gates open for non-testing teams</li><li>12–5pm: BS inspection, car tech and gear tech</li><li>9pm: Gate registration closes</li></ul></div>
-        <div><h3>Saturday, Jan 30</h3><ul><li>9am: Mandatory drivers' meeting</li><li>9:30am: Grid time</li><li>10am–5pm: Race session I</li><li>6pm: Paddock potluck party</li></ul></div>
-        <div><h3>Sunday, Jan 31</h3><ul><li>9–10:55am: Race session II</li><li>11am–noon: Quiet hour</li><li>Noon–5pm: Race session III</li><li>5:30pm: Awards ceremony</li></ul></div>
+        <div><h3>Friday, Jan 29</h3><ul>
+          <li>6:30–9am: Gate registration open for testing teams only (Barber rule)</li>
+          <li>9am–5pm: Optional Friday test day hosted by Barber. Details TBA.</li>
+          <li>9am: Gates open for non-testing teams</li>
+          <li>12–5pm: BS and car tech. Teams get assigned tech times, posted on the official page the week of the race. No changes.</li>
+          <li>12–5pm: Gear tech</li>
+          <li>9pm: Gate registration closes (no armband, no entry)</li></ul></div>
+        <div><h3>Saturday, Jan 30</h3><ul>
+          <li>7am: Gate registration opens</li>
+          <li>9am: Mandatory drivers' meeting</li>
+          <li>9:30am: Grid time. Show up soon!</li>
+          <li>10am–5pm: Race session I</li>
+          <li>6pm: Official paddock potluck party</li>
+          <li>8pm: Gate registration closes (no armband, no entry)</li></ul></div>
+        <div><h3>Sunday, Jan 31</h3><ul>
+          <li>7am: Gate registration opens</li>
+          <li>9–10:55am: Race session II</li>
+          <li>11am–noon: Quiet hour (no race motors)</li>
+          <li>11:45am: Optional push cars to grid (still no race motors)</li>
+          <li>Noon–5pm: Race session III</li>
+          <li>5:30pm: Awards ceremony</li>
+          <li>7pm: Extremely swank vending-machine canapés</li></ul></div>
       </div>
-      <div class="code35"><h3>Heads up: Code 35</h3><p>Barber may throw a Code 35 flag for rescues and tows. When it's out, every car slows to 35 mph, like a full-course yellow with a speed limit. Paddock visitors 19 and under need a 20+ adult with them at check-in, or a signed and notarized waiver.</p></div>
+
+      <div class="info">
+        <div><h3>Parking, paddock and facilities</h3><ul>
+          <li>Parking is first-come, first-served unless Lemons or the track says reserved parking is offered.</li>
+          <li>Each team entry (one racecar) gets one 20×40' space in the main paddock. Big rigs, large RVs and extra cars park in the spectator/overflow area on the paddock map.</li>
+          <li>Race control is off-limits to participants and spectators.</li></ul></div>
+        <div><h3>Arrival, check-in and tech</h3><ul>
+          <li>All participants must be pre-registered.</li>
+          <li>Check the paddock map for where things are, and the schedule for when.</li>
+          <li><b>Driver-gear tech</b> (near HQ or Tech), anytime during tech hours. Wear your full safety gear, head/neck restraint included.</li>
+          <li><b>Driver's license check</b> (at HQ), anytime during tech hours. Show a valid, current, unrestricted street license (the real card, no photos or copies) to get your Lemons driver wristband.</li>
+          <li><b>Car tech</b> at your assigned time. Bring the car and a completed tech sheet. Tech times are posted on the official page one week before the event.</li></ul></div>
+        <div><h3>Fueling</h3><ul>
+          <li>Fuel only in the hot pits, or at the track's permanent pumps where provided. No fueling in the paddock during the race.</li>
+          <li>Everyone in the fueling area wears full safety gear. Registered drivers and crew only, no spectators.</li>
+          <li>No staging: bring supplies, fuel up, take everything away. No assigned or saved hot-pit spots, and no support vehicles parked near the fuel area.</li>
+          <li>While fueling: kill switch off, nobody in the car, drip pan, and a dedicated extinguisher person.</li>
+          <li>Hot pit is only for fueling, driver changes, windshield cleaning and cool-suit ice. Everything else (tire pressure, fluids, engine swaps) happens in the paddock.</li>
+          <li>Track pumps: nobody in the car, kill switch off, full gear recommended. Your own fuel or jugs aren't allowed there.</li></ul></div>
+      </div>
+
       <h2>Pits and paddock</h2>
       <div class="paddock">
         <img src="images/BarberPaddock27.png" alt="Map of the Barber paddock showing overflow and spectator parking, tech and BS inspection, Lemons HQ, open paddock areas, track entry and track exit">
