@@ -536,7 +536,7 @@ function sync(){
   const on = !song.paused;
   player.classList.toggle("on", on);
   playbtn.textContent = on ? "Pause" : "Play";
-  npstate.textContent = on ? "Turn it up." : "Tap play to hear your welcome song.";
+  npstate.textContent = on ? "Turn it up." : "to get back to the music!.";
 }
 function startSong(){ song.currentTime = 0; song.play().then(sync, sync); }
 song.addEventListener("play", sync); song.addEventListener("pause", sync);
